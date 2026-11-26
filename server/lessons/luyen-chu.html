@@ -16,9 +16,33 @@
 <body><main class="wrap">
   <a class="back" href="index.html">← Trở về thư viện</a>
   <section class="practice-card">
-    <div class="eyebrow">Khu luyện tập riêng · N5</div>
+    <div class="eyebrow">Khu luyện tập riêng</div>
     <h1>Luyện chữ cái và luyện từ vựng</h1>
     <p class="intro">Chọn riêng Hiragana, Katakana hoặc cấp JLPT N1–N5; xem gợi ý tiếng Việt rồi viết đáp án tiếng Nhật trên bảng. Mỗi lượt có 15 giây và có thể nộp sớm. Hệ thống chấp nhận đáp án gần giống và báo tỷ lệ nhận dạng.</p>
+    <section class="writing-practice" aria-labelledby="guessHeading">
+      <h2 id="guessHeading">Đoán từ</h2>
+      <p class="small">Chọn mức độ, xem gợi ý rồi nhập chữ hoặc từ tiếng Nhật tương ứng.</p>
+      <div class="writing-toolbar">
+        <label for="guessMode">Mức độ</label>
+        <select id="guessMode">
+          <optgroup label="Bảng chữ cái"><option value="hiragana">Hiragana</option><option value="katakana">Katakana</option></optgroup>
+          <optgroup label="JLPT"><option value="n5">N5</option><option value="n4">N4</option><option value="n3">N3</option><option value="n2">N2</option><option value="n1">N1</option></optgroup>
+        </select>
+        <button type="button" id="guessNext">Câu mới</button>
+      </div>
+      <div class="writing-prompt"><span>Gợi ý</span><strong id="guessPrompt" aria-live="polite">Chọn “Câu mới” để bắt đầu</strong></div>
+      <form id="guessForm">
+        <label for="guessAnswer">Đáp án tiếng Nhật</label>
+        <input id="guessAnswer" lang="ja" autocomplete="off" spellcheck="false" placeholder="Nhập chữ hoặc từ tiếng Nhật" disabled>
+        <div class="writing-toolbar writing-actions">
+          <button type="submit" id="guessSubmit" disabled>Kiểm tra</button>
+          <button type="button" id="guessReveal" disabled>Xem đáp án</button>
+        </div>
+      </form>
+      <p id="guessFeedback" class="writing-feedback" role="status"></p>
+      <p class="small">N5 dùng từ vựng trong bài học. N4–N1 dùng câu luyện có đáp án tiếng Nhật từ ngân hàng đề.</p>
+    </section>
+    <h2>Luyện viết</h2>
     <div class="writing-practice">
       <div class="writing-toolbar">
         <label for="writingMode">Chế độ</label>

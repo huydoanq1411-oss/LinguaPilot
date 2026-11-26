@@ -119,6 +119,71 @@
     }).filter(Boolean);
   }
 
+  const guessMode = document.getElementById('guessMode');
+  if (guessMode) {
+    const next = document.getElementById('guessNext');
+    const input = document.getElementById('guessAnswer');
+    const submit = document.getElementById('guessSubmit');
+    const reveal = document.getElementById('guessReveal');
+    const prompt = document.getElementById('guessPrompt');
+    const feedback = document.getElementById('guessFeedback');
+    let current = null;
+    let request = 0;
+    function reset() {
+      request++;
+      current = null;
+      input.value = '';
+      input.disabled = submit.disabled = reveal.disabled = true;
+      next.disabled = false;
+      prompt.textContent = 'Chọn “Câu mới” để bắt đầu';
+      feedback.textContent = '';
+      feedback.className = 'writing-feedback';
+    }
+    guessMode.addEventListener('change', reset);
+    next.addEventListener('click', async () => {
+      reset();
+      const version = request;
+      const mode = guessMode.value;
+      next.disabled = true;
+      prompt.textContent = 'Đang tải câu hỏi…';
+      try {
+        const words = mode === 'hiragana' ? kana : mode === 'katakana' ? katakana
+          : mode === 'n5' ? await vocabQuestions() : levelQuestions(mode);
+        if (version !== request) return;
+        if (!words.length) throw new Error('Chưa có câu hỏi cho mức độ này. Hãy chọn mức độ khác.');
+        current = words[Math.floor(Math.random() * words.length)];
+        prompt.textContent = current.prompt;
+        input.disabled = submit.disabled = reveal.disabled = false;
+        input.focus();
+      } catch (error) {
+        if (version !== request) return;
+        prompt.textContent = 'Chưa tải được câu hỏi';
+        feedback.textContent = error.message;
+      } finally {
+        if (version === request) next.disabled = false;
+      }
+    });
+    document.getElementById('guessForm').addEventListener('submit', event => {
+      event.preventDefault();
+      if (!current || submit.disabled || event.isComposing) return;
+      if (!normalize(input.value)) {
+        feedback.textContent = 'Hãy nhập đáp án trước khi kiểm tra.';
+        input.focus();
+        return;
+      }
+      const correct = current.answers.some(answer => normalize(answer) === normalize(input.value));
+      feedback.className = `writing-feedback ${correct ? 'is-correct' : 'is-wrong'}`;
+      feedback.textContent = correct ? `Chính xác! Đáp án: ${current.answers.join(' / ')}` : 'Chưa đúng. Hãy thử lại hoặc chọn “Xem đáp án”.';
+      if (correct) input.disabled = submit.disabled = reveal.disabled = true;
+    });
+    reveal.addEventListener('click', () => {
+      if (!current) return;
+      feedback.className = 'writing-feedback';
+      feedback.textContent = `Đáp án: ${current.answers.join(' / ')}`;
+      input.disabled = submit.disabled = reveal.disabled = true;
+    });
+  }
+
   async function startQuestion() {
     clearInterval(timer);
     const mode = modeEl.value;
