@@ -119,6 +119,34 @@
     }).filter(Boolean);
   }
 
+  function romanize(reading) {
+    const base = Object.fromEntries(kana.map(item => [item.answers[0], item.prompt.slice(3)]));
+    const voiced = 'がぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゔ';
+    const sounds = 'ga gi gu ge go za ji zu ze zo da ji zu de do ba bi bu be bo pa pi pu pe po vu'.split(' ');
+    [...voiced].forEach((char, i) => { base[char] = sounds[i]; });
+    const chars = [...reading.normalize('NFKC')].map(char => char >= 'ァ' && char <= 'ヶ' ? String.fromCharCode(char.charCodeAt(0) - 0x60) : char);
+    let result = '';
+    for (let i = 0; i < chars.length; i++) {
+      const char = chars[i];
+      if (char === 'っ') {
+        const next = base[chars[i + 1]];
+        if (!next) return '';
+        result += next.startsWith('ch') ? 't' : next[0];
+      } else if (char === 'ー') {
+        result += result.match(/[aeiou]$/)?.[0] || '';
+      } else {
+        let sound = base[char];
+        if (!sound) return '';
+        if ('ゃゅょ'.includes(chars[i + 1] || '\0') && sound.endsWith('i')) {
+          const vowel = { 'ゃ': 'a', 'ゅ': 'u', 'ょ': 'o' }[chars[++i]];
+          sound = (sound === 'shi' ? 'sh' : sound === 'chi' ? 'ch' : sound === 'ji' ? 'j' : sound.slice(0, -1) + 'y') + vowel;
+        }
+        result += sound;
+      }
+    }
+    return result;
+  }
+
   const guessMode = document.getElementById('guessMode');
   if (guessMode) {
     const next = document.getElementById('guessNext');
@@ -147,8 +175,10 @@
       next.disabled = true;
       prompt.textContent = 'Đang tải câu hỏi…';
       try {
-        const words = mode === 'hiragana' ? kana : mode === 'katakana' ? katakana
-          : mode === 'n5' ? await vocabQuestions() : levelQuestions(mode);
+        const alphabet = mode === 'hiragana' ? kana : mode === 'katakana' ? katakana : null;
+        const words = alphabet
+          ? alphabet.map(item => ({ prompt: item.answers[0], answers: [item.prompt.slice(3)] }))
+          : (window.JP_READING_BANKS?.[mode] || []).map(item => ({ prompt: item.prompt, answers: [romanize(item.reading)] })).filter(item => item.answers[0]);
         if (version !== request) return;
         if (!words.length) throw new Error('Chưa có câu hỏi cho mức độ này. Hãy chọn mức độ khác.');
         current = words[Math.floor(Math.random() * words.length)];

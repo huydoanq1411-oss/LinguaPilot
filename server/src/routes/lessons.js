@@ -26,6 +26,11 @@ router.get('/:page', async (req, res) => {
       html = html.replace('<script src="quiz-bank.js"></script>',
         () => `<script>${bank.replace(/<\/script/gi, '<\\/script')}</script>`);
     }
+    if (html.includes('<script src="reading-bank.js"></script>')) {
+      const bank = await fs.readFile(path.join(lessonRoot, 'reading-bank.js'), 'utf8');
+      html = html.replace('<script src="reading-bank.js"></script>',
+        () => `<script>${bank.replace(/<\/script/gi, '<\\/script')}</script>`);
+    }
     res.json({ html });
   } catch (err) {
     if (err.code === 'ENOENT') return res.status(404).json({ error: 'Không tìm thấy bài học' });

@@ -21,7 +21,7 @@
     <p class="intro">Chọn riêng Hiragana, Katakana hoặc cấp JLPT N1–N5; xem gợi ý tiếng Việt rồi viết đáp án tiếng Nhật trên bảng. Mỗi lượt có 15 giây và có thể nộp sớm. Hệ thống chấp nhận đáp án gần giống và báo tỷ lệ nhận dạng.</p>
     <section class="writing-practice" aria-labelledby="guessHeading">
       <h2 id="guessHeading">Đoán từ</h2>
-      <p class="small">Chọn mức độ, xem gợi ý rồi nhập chữ hoặc từ tiếng Nhật tương ứng.</p>
+      <p class="small">Chọn mức độ, nhìn chữ tiếng Nhật rồi nhập cách đọc bằng romaji. Ví dụ: ゆ → yu, ユ → yu.</p>
       <div class="writing-toolbar">
         <label for="guessMode">Mức độ</label>
         <select id="guessMode">
@@ -30,17 +30,17 @@
         </select>
         <button type="button" id="guessNext">Câu mới</button>
       </div>
-      <div class="writing-prompt"><span>Gợi ý</span><strong id="guessPrompt" aria-live="polite">Chọn “Câu mới” để bắt đầu</strong></div>
+      <div class="writing-prompt"><span>Chữ tiếng Nhật</span><strong lang="ja" id="guessPrompt" aria-live="polite">Chọn “Câu mới” để bắt đầu</strong></div>
       <form id="guessForm">
-        <label for="guessAnswer">Đáp án tiếng Nhật</label>
-        <input id="guessAnswer" lang="ja" autocomplete="off" spellcheck="false" placeholder="Nhập chữ hoặc từ tiếng Nhật" disabled>
+        <label for="guessAnswer">Cách đọc (romaji)</label>
+        <input id="guessAnswer" lang="en" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ví dụ: yu" disabled>
         <div class="writing-toolbar writing-actions">
           <button type="submit" id="guessSubmit" disabled>Kiểm tra</button>
           <button type="button" id="guessReveal" disabled>Xem đáp án</button>
         </div>
       </form>
       <p id="guessFeedback" class="writing-feedback" role="status"></p>
-      <p class="small">N5 dùng từ vựng trong bài học. N4–N1 dùng câu luyện có đáp án tiếng Nhật từ ngân hàng đề.</p>
+      <p class="small">N5–N1 dùng từ vựng có cách đọc trong bài học. Nhập romaji, ví dụ: 学校 → gakkou.</p>
     </section>
     <h2>Luyện viết</h2>
     <div class="writing-practice">
@@ -65,5 +65,5 @@
     </div>
     <p class="small">N5 dùng danh sách từ vựng đã thêm vào bài học. N1–N4 lấy câu luyện có đáp án tiếng Nhật từ ngân hàng đề hiện có. Bộ nhận dạng có thể nhầm chữ viết tay; khi đó có thể nhập đáp án để đối chiếu.</p>
   </section>
-</main><script src="quiz-bank.js"></script><script src="n5-writing-practice.js"></script><script src="/site-shell.js"></script>
+</main><script src="quiz-bank.js"></script><script src="reading-bank.js"></script><script src="n5-writing-practice.js"></script><script src="/site-shell.js"></script>
 </body></html>
